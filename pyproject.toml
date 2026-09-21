@@ -1,6 +1,6 @@
 [project]
 name = 'dot-tools'
-version = '1.11.1'
+version = '1.12.0'
 description = 'Dot files automation'
 author = 'cybergrind@gmail.com'
 author_email = 'cybergrind@gmail.com'
@@ -24,7 +24,7 @@ classifires = [
   'Programming Language :: Python :: 3.13',
   'Programming Language :: Python :: Implementation :: CPython',
 ]
-dependencies = [ 'fan_tools>=3.7.0' ]
+dependencies = [ 'fan_tools>=3.7.0', 'tomlkit>=0.13', 'pyyaml>=6' ]
 metadata-version = 2.4
 
 [dependency-groups]

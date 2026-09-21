@@ -49,3 +49,9 @@ repos:
         language: system
         pass_filenames: false
         types: [python]
+      - id: template-history
+        name: template history is materialised
+        entry: uv run add_dot_files --dump-history
+        language: system
+        pass_filenames: false
+        files: ^dot_tools/templates/

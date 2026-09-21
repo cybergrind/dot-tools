@@ -41,6 +41,26 @@ add_dot_files
 add_dot_files --install
 ```
 
+Generated files carry a first-line stamp naming the template version they came from.
+`--update` three-way merges newer template versions into files that already exist,
+so project-specific edits survive. Template changes that collide with a project edit keep
+the project version by default and are printed, so nothing disappears silently.
+Files created before stamps existed get their base version detected by similarity.
+For `pyproject.toml` structural rules run on top of the line merge: dev dependency
+floors the template raised are raised, dev dependencies and keys new in the template are added.
+The result is validated before writing (TOML parses, YAML parses, pre-commit hooks stay under
+the right repo); a file whose merge fails validation, that carries unresolved conflict markers,
+or that does not look generated from the template at all is left untouched and reported.
+
+```bash
+add_dot_files --update --dry-run        # show what would change
+add_dot_files --update                  # apply, conflicts keep the project version
+add_dot_files --update --conflicts markers   # leave diff3 markers to resolve by hand
+```
+
+Maintainers: `add_dot_files --dump-history` materialises every committed template version
+under `dot_tools/templates/history` (a pre-commit hook in this repo keeps it current).
+
 ### `cpuniq`
 Copy (or move) files into a directory without clobbering. If the name is taken
 and the content differs, it appends a short uuid suffix.
