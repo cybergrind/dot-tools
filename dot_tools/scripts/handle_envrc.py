@@ -41,7 +41,16 @@ ENVRC = '.envrc'
 ROOT_DIR: str = ''
 SHARED_DIR: str = ''
 IGNORE_FILES = ['url']
-SKIP_DIRS = {'.git', '.venv', 'venv', 'node_modules', '__pycache__', '.cache', '.tox', '.mypy_cache'}
+SKIP_DIRS = {
+    '.git',
+    '.venv',
+    'venv',
+    'node_modules',
+    '__pycache__',
+    '.cache',
+    '.tox',
+    '.mypy_cache',
+}
 
 
 def set_root_dir():

@@ -33,9 +33,12 @@ handle_envrc
 ### `add_dot_files`
 Drops common project boilerplate into the current directory:
 `.editorconfig`, `pyproject.toml`, `.pre-commit-config.yaml`, `.yamllint`, `.projectile`.
+With `--install` it also runs `pre-commit install` (via `uv run` when available),
+because the config alone does nothing until the hook exists.
 
 ```bash
 add_dot_files
+add_dot_files --install
 ```
 
 ### `cpuniq`

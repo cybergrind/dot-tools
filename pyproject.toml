@@ -29,12 +29,12 @@ metadata-version = 2.4
 
 [dependency-groups]
 dev = [
-    'pre-commit>=4.5.1',
+    'pre-commit>=4.6.2',
     'ruff>=0.15.8',
     'tox-uv>=1.25.0',
     'tox>=4.24.1',
     "pytest>=9.0.3",
-    'pyrefly>=0.59'
+    'pyrefly>=1.0'
 ]
 
 [project.urls]
@@ -109,6 +109,12 @@ exclude = []
 docstring-quotes = 'double'
 inline-quotes = 'single'
 multiline-quotes = 'single'
+
+[tool.pyrefly]
+# explicit: adding [tool.pyrefly] without `preset` switches pyrefly from 'basic' to 'default'
+preset = 'basic'
+project-includes = ['dot_tools', 'tests']
+project-excludes = ['**/.venv/**', '**/.git/**']
 
 [tool.uv.workspace]
 members = ["aaa"]

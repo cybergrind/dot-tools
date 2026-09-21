@@ -26,16 +26,23 @@ repos:
       - id: check-docstring-first
       - id: check-executables-have-shebangs
 
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.8
-    hooks:
-      - id: ruff
-        args: [--fix, --preview]
-        types: [python]
-      - id: ruff-format
-
+  # ruff and pyrefly run through `uv run` so the hook always uses the version from uv.lock
+  # (a pinned ruff-pre-commit rev drifts from `uv run ruff` and the two disagree on formatting).
+  # Mirrors the official ruff-pre-commit hook definition: --force-exclude + require_serial.
   - repo: local
     hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --force-exclude --fix --preview
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format --force-exclude
+        language: system
+        types_or: [python, pyi]
+        require_serial: true
       - id: pyrefly-check
         name: pyrefly-check
         entry: uv run pyrefly check

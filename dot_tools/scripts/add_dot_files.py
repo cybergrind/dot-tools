@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import argparse
 import logging
+import shutil
+import subprocess
 from pathlib import Path
 
 from fan_tools.python import rel_path
@@ -34,9 +36,14 @@ TEMPLATES = {
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description='DESCRIPTION')
-    # parser.add_argument('-m', '--mode', default='auto', choices=['auto', 'manual'])
-    # parser.add_argument('-l', '--ll', dest='ll', action='store_true', help='help')
+    parser = argparse.ArgumentParser(
+        description='Drop common project boilerplate into the current directory'
+    )
+    parser.add_argument(
+        '--install',
+        action='store_true',
+        help='run `pre-commit install` after writing the config',
+    )
     return parser.parse_args()
 
 
@@ -49,9 +56,39 @@ def create_templates(args):
         dct['path'].write_bytes(src.read_bytes())
 
 
+def install_pre_commit():
+    """
+    A .pre-commit-config.yaml on disk does nothing until `pre-commit install` writes the git hook.
+    Prefer `uv run` so the hook and the project use the same pre-commit version.
+    """
+    if not Path('.git').exists():
+        print('Skip pre-commit install. Not a git repository root')
+        return
+    hook = Path('.git/hooks/pre-commit')
+    if hook.exists():
+        print(f'Skip pre-commit install. {hook} already exists')
+        return
+    candidates = []
+    if shutil.which('uv'):
+        candidates.append(['uv', 'run', 'pre-commit', 'install'])
+    if shutil.which('pre-commit'):
+        candidates.append(['pre-commit', 'install'])
+    if not candidates:
+        print('Skip pre-commit install. Neither uv nor pre-commit found on PATH')
+        return
+    for cmd in candidates:
+        print(f'Running {" ".join(cmd)}')
+        if subprocess.run(cmd, check=False).returncode == 0:
+            return
+        print(f'Failed: {" ".join(cmd)}')
+    print('pre-commit install failed. Run it manually once the environment is set up')
+
+
 def main():
     args = parse_args()
     create_templates(args)
+    if args.install:
+        install_pre_commit()
 
 
 if __name__ == '__main__':

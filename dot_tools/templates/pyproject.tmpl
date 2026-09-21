@@ -1,5 +1,5 @@
 [project]
-name = 'stub project'
+name = 'stub-project'
 version = '0.1.0'
 description = 'Stub project'
 authors = [{ name = 'github.com/cybergrind' }]
@@ -11,7 +11,7 @@ dependencies = [
 
 # installed with: uv sync
 [dependency-groups]
-dev = ['ruff', 'pre-commit>=4.5.1', 'uv>=0.11.6', 'pyrefly>=0.59']
+dev = ['ruff', 'pre-commit>=4.6.2', 'uv>=0.12.17', 'pyrefly>=1.0']
 
 [tool.ruff]
 line-length = 120
@@ -24,7 +24,7 @@ quote-style = 'single'
 
 [tool.ruff.lint.isort]
 combine-as-imports = true
-known-first-party = ['snapshot_manager']
+known-first-party = []  # e.g. ['my_package']; ruff also detects first-party from `src`
 lines-after-imports = 2
 
 [tool.ruff.lint]
@@ -58,3 +58,11 @@ exclude = []
 docstring-quotes = 'double'
 inline-quotes = 'single'
 multiline-quotes = 'single'
+
+[tool.pyrefly]
+# Without [tool.pyrefly] pyrefly auto-selects the 'basic' preset (high-confidence errors only).
+# Adding this section without `preset` silently switches it to the stricter 'default' preset,
+# so keep it explicit. Narrow the checked tree with project-includes = ['my_package', 'tests']
+# when the repo also holds script-style code that should not block commits.
+preset = 'basic'
+project-excludes = ['**/.venv/**', '**/.git/**']
