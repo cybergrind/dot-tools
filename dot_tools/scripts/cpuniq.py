@@ -55,7 +55,10 @@ def copy(src: Path, dst_dir: Path, args):
         log.error(f'File does not exist: {src}')
         return None
 
-    if src.parent == dst_dir:
+    # resolve the dirs, not src itself: a symlinked src must stay a link in its own dir.
+    # an unresolved compare misses e.g. /abs/dir/f vs dir, then src is "identical" to itself
+    # and move mode unlinks it
+    if src.parent.resolve() == dst_dir.resolve():
         log.info(f'File is already in target dir: {src} => {dst_dir}')
         return src
 
